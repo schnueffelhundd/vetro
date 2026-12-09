@@ -352,21 +352,21 @@ namespace Launcher.Ui
             // Every colour below follows from these four values: unchanged, they are already on screen.
             if (_tinted && a == _tintFade && onDone == _tintDone && _model.Focus == _tintFocus && _model.Page == _tintPage) return;
             _tinted = true; _tintFade = a; _tintDone = onDone; _tintFocus = _model.Focus; _tintPage = _model.Page;
-            Tint(_rim, 0xFFFFFF, Design.ShellBorderAlpha * a);
-            Tint(_body, Design.ShellColor, Design.VolumeAlpha * a);
-            Tint(_focus, Design.RingColor, (onDone ? 0 : 0.96) * a);
-            Tint(_typedBg, Design.ShellColor, Design.VolumeAlpha * a);   // always slate: it shows, it is never focused
-            Tint(_typed, 0xFFFFFF, a);
-            Tint(_doneBg, onDone ? Design.RingColor : Design.ShellColor, (onDone ? 0.96 : Design.VolumeAlpha) * a);
-            Tint(_doneText, onDone ? Design.ShellColor : 0xFFFFFF, a);
-            Tint(_tipBg, Design.ShellColor, 0.92 * a);
-            Tint(_tipText, 0xFFFFFF, a);
+            Tint(_rim, Theme.Border, Theme.BorderAlpha * a);
+            Tint(_body, Theme.Shell, Design.VolumeAlpha * a);
+            Tint(_focus, Theme.Ring, (onDone ? 0 : 0.96) * a);
+            Tint(_typedBg, Theme.Shell, Design.VolumeAlpha * a);   // always slate: it shows, it is never focused
+            Tint(_typed, Theme.Ink, a);
+            Tint(_doneBg, onDone ? Theme.Ring : Theme.Shell, (onDone ? 0.96 : Design.VolumeAlpha) * a);
+            Tint(_doneText, onDone ? Theme.FocusInk : Theme.Ink, a);
+            Tint(_tipBg, Theme.Shell, 0.92 * a);
+            Tint(_tipText, Theme.Ink, a);
             PadCell[] row = _model.Row;
             for (int i = 0; i < row.Length; i++)
             {
                 PadCell c = row[i]; Slot s = _slots[_model.Page][i];
                 bool f = !onDone && i == _model.Focus;
-                int ink = f && c.Color == 0 ? Design.ShellColor : 0xFFFFFF;
+                int ink = f && c.Color == 0 ? Theme.FocusInk : Theme.Ink;
                 double al = (f ? 1.0 : 0.92) * a;
                 if (s.Dot != IntPtr.Zero) Tint(s.Dot, c.Color, a);
                 if (s.Icon != IntPtr.Zero) Tint(s.Icon, ink, al);

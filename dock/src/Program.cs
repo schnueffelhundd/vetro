@@ -2734,6 +2734,8 @@ namespace Launcher
             if (Flag(args, "--no-motion")) { Controller.Instant = true; DockLayout.Grow = false; DockLayout.GlowFromIcon = false; PadMotion.Instant = true; VolumeFade.Instant = true; }
             // --name-labels (Names under icons): the focused tile's name is written under it, and the bar is one row taller.
             if (Flag(args, "--name-labels")) DockLayout.NameLabels = true;
+            // --theme ID (Launcher › Designs): the colours of the bar, the cards, the volume pill and the number pad. Unknown: standard.
+            Theme.Use(Arg(args, "--theme"));
             _dir = ResolveDir(args);
             _logPath = Path.Combine(_dir, "tvlauncher.log");
             _pidPath = Path.Combine(_dir, "tvlauncher.pid");

@@ -58,6 +58,13 @@ make room the dock window has a second hint band at the bottom, so the bar sits 
 
 ## The look
 
+**Designs.** `--theme ID` (`standard`, `creme-brulee`, `vanilla-latte`, `pearl-ribbon`; chosen in the dashboard's Launcher ›
+Designs) swaps the colours of the panels at run time: `src/Core/Theme.cs` holds one `Palette` per design (sheet, rim, focus ring
+and capsule, indicator light, glow, the ink on the sheet and the ink on the capsule). Every panel picture is a white mask tinted
+when it is drawn, so no image is generated per design; geometry and motion stay those below. The standard palette is read
+from `Design.cs`, so the default look and `chosen.json` are untouched. On a light sheet the text has no dark shadow and the
+pinned pills (All apps, Samsung Home) take the design's ink. An unknown or missing id keeps the standard design.
+
 The look is one design, ported from the designer page's JSON. `src/Core/Design.cs` holds the visual values and
 `src/Core/Layout.cs` the geometry; both generators read those two files, so the pictures cannot disagree with the
 code. `app/tests/dock-design.test.cjs` checks them against `designer/chosen.json` value by value.

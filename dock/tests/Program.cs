@@ -46,6 +46,19 @@ namespace Launcher.Tests
             return new Controller(layout);
         }
 
+        /// <summary>WCAG contrast ratio of two 0xRRGGBB colours.</summary>
+        private static double Contrast(int a, int b)
+        {
+            double la = Luminance(a), lb = Luminance(b);
+            return (Math.Max(la, lb) + 0.05) / (Math.Min(la, lb) + 0.05);
+        }
+
+        private static double Luminance(int rgb)
+        {
+            double Ch(int c) { double s = c / 255.0; return s <= 0.04045 ? s / 12.92 : Math.Pow((s + 0.055) / 1.055, 2.4); }
+            return 0.2126 * Ch((rgb >> 16) & 0xFF) + 0.7152 * Ch((rgb >> 8) & 0xFF) + 0.0722 * Ch(rgb & 0xFF);
+        }
+
 
         private static byte[] Rec(int size, int type, int code, int value)
         {
@@ -1237,6 +1250,37 @@ namespace Launcher.Tests
                     T.Eq(w, on.PillW - 2 * DockLayout.PadX, "the widest name is the icon area");
                 }
                 finally { DockLayout.NameLabels = was; }
+            });
+
+            T.Run("theme: --theme picks a design, anything else keeps the standard one", () =>
+            {
+                Palette was = Theme.Current;
+                try
+                {
+                    T.True(Theme.Use("creme-brulee"), "a known design");
+                    T.Eq(Theme.Shell, 0xF7F1E8, "Crème Brûlée's cream sheet");
+                    T.True(Theme.LightSheet, "a light sheet");
+                    T.True(!Theme.Use("hot-pink"), "an unknown design is refused");
+                    T.Eq(Theme.Current.Id, "standard", "and the standard design is used");
+                    T.True(!Theme.Use(null), "no --theme");
+                    T.Eq(Theme.Shell, Design.ShellColor, "the standard design is the Fumé look, unchanged");
+                    T.Eq(Theme.Ring, Design.RingColor, "its focus ring");
+                    T.Eq(Theme.Ink, 0xFFFFFF, "its white text");
+                    T.Eq(Theme.FocusInk, Design.ShellColor, "its slate text on the capsule");
+                    T.True(!Theme.LightSheet, "a dark sheet");
+                }
+                finally { Theme.Current = was; }
+            });
+
+            T.Run("theme: every design keeps its text and focus readable (at least 4.5:1)", () =>
+            {
+                foreach (Palette p in Theme.All)
+                {
+                    T.True(Contrast(p.Ink, p.Shell) >= 4.5, p.Id + ": text on the sheet");
+                    T.True(Contrast(p.FocusInk, p.Ring) >= 4.5, p.Id + ": text on the focus capsule");
+                    T.True(Contrast(p.Ring, p.Shell) >= 3.0, p.Id + ": the focus ring against the sheet");
+                }
+                T.Eq(Theme.All.Length, 4, "standard and the three vanilla designs");
             });
 
             T.Run("controller: the cascade brings the items in one after the other", () =>
