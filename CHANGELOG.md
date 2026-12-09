@@ -4,7 +4,7 @@
 
 ### Launcher
 
-- **Designs** (Vetro UI → Launcher → Designs). Besides the standard smoked-glass look there are three light, cream-coloured designs: **Crème Brûlée**, **Vanilla Latte** and **Pearl & Ribbon**. A design colours the bar, the Control center cards, the Volume bar and the number pad; the apps keep their own icons. It is a start argument of the launcher (`--theme`), so a running launcher is restarted, and it is kept in the Settings file. Text, focus text and the focus ring keep at least 4.5:1 contrast in every design (checked by the dock tests). Needs the launcher DLL rebuilt (`sh dock/build.sh`); an older DLL ignores `--theme` and keeps the standard look. Not tried on a TV yet.
+- **Designs** (Vetro UI → Launcher → Designs). Besides the standard smoked-glass look there are six: three light, cream-coloured ones (**Crème Brûlée**, **Vanilla Latte**, **Pearl & Ribbon**) and three midcentury modern ones (**Teak & Mustard**, **Atomic Teal**, **Avocado Lounge**). A design colours the bar, the Control center cards, the Volume bar and the number pad; the apps keep their own icons. It is a start argument of the launcher (`--theme`), so a running launcher is restarted, and it is kept in the Settings file. Text, focus text and the focus ring keep at least 4.5:1 contrast in every design (checked by the dock tests). Needs the launcher DLL rebuilt (`sh dock/build.sh`); an older DLL ignores `--theme` and keeps the standard look. Not tried on a TV yet.
 
 ## 0.7.5 — 2026-12-07
 

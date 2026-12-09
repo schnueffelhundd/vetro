@@ -1280,7 +1280,7 @@ namespace Launcher.Tests
                     T.True(Contrast(p.FocusInk, p.Ring) >= 4.5, p.Id + ": text on the focus capsule");
                     T.True(Contrast(p.Ring, p.Shell) >= 3.0, p.Id + ": the focus ring against the sheet");
                 }
-                T.Eq(Theme.All.Length, 4, "standard and the three vanilla designs");
+                T.Eq(Theme.All.Length, 7, "standard, the three vanilla and the three midcentury designs");
             });
 
             T.Run("controller: the cascade brings the items in one after the other", () =>

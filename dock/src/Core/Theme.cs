@@ -37,7 +37,8 @@ namespace Launcher.Core
 
     /// <summary>
     /// The launcher's designs (<c>--theme ID</c>, chosen in the dashboard's Launcher › Designs). "standard" is the Fumé look of
-    /// <see cref="Design"/>, unchanged; the three vanilla designs are cream sheets with warm brown ink and a dark caramel focus.
+    /// <see cref="Design"/>, unchanged; the three vanilla designs are cream sheets with warm brown ink and a dark caramel focus;
+    /// the three midcentury modern designs pair teak, mustard, teal and avocado.
     /// Every pair is chosen for contrast: ink on the sheet, the focus ink on the ring and the ring on the sheet are all at least 4.5:1.
     /// An unknown or missing id keeps the standard design.
     /// </summary>
@@ -59,7 +60,19 @@ namespace Launcher.Core
         public static readonly Palette PearlRibbon = new Palette("pearl-ribbon",
             0xFBF8F3, 0x8F6B4A, 0x8F6B4A, 0xF6ECE6, 0xC7A37F, 0.45f, 0x43362B, 0xFBF8F3, true);
 
-        public static readonly Palette[] All = { Standard, CremeBrulee, VanillaLatte, PearlRibbon };
+        /// <summary>Teak &amp; Mustard (midcentury modern): a dark walnut sheet, a mustard focus, cream text.</summary>
+        public static readonly Palette TeakMustard = new Palette("teak-mustard",
+            0x3B2A1F, 0xE3A92B, 0xE3A92B, 0xF0C66B, 0xE3A92B, 0.30f, 0xF4E9D4, 0x2A1A10, false);
+
+        /// <summary>Atomic Teal (midcentury modern): a cream sheet, a deep teal focus with cream text on it, charcoal text.</summary>
+        public static readonly Palette AtomicTeal = new Palette("atomic-teal",
+            0xF1E6D0, 0x1E6763, 0xD9622B, 0xCFE3DF, 0x1E6763, 0.30f, 0x26231F, 0xF1E6D0, true);
+
+        /// <summary>Avocado Lounge (midcentury modern): an avocado sheet, an apricot focus, cream text.</summary>
+        public static readonly Palette AvocadoLounge = new Palette("avocado-lounge",
+            0x4F5B32, 0xF5B77A, 0xF5B77A, 0xF5D3A8, 0xF5B77A, 0.30f, 0xF4E9D4, 0x2A2A18, false);
+
+        public static readonly Palette[] All = { Standard, CremeBrulee, VanillaLatte, PearlRibbon, TeakMustard, AtomicTeal, AvocadoLounge };
 
         public static Palette Current = Standard;
 
