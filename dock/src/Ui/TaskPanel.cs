@@ -212,9 +212,9 @@ namespace Launcher.Ui
                     if (r.Initials != IntPtr.Zero) Tint(r.Initials, ra);
                     if (focus)
                     {
-                        InkText(r.Name, ra, Design.ShellColor);
-                        InkText(r.Cpu, ra, Design.ShellColor);
-                        InkText(r.Mem, ra, Design.ShellColor);
+                        InkText(r.Name, ra, Theme.FocusInk);
+                        InkText(r.Cpu, ra, Theme.FocusInk);
+                        InkText(r.Mem, ra, Theme.FocusInk);
                     }
                     else
                     {

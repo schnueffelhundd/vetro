@@ -165,6 +165,17 @@ const tick = () => new Promise(r => setImmediate(r));
     assert.match(sandbox.previewMarkup({entries:row,nameLabels:true}),/<div class="lp-name" style="width:112px"><span>Netflix<\/span>/,'the selected (first) tile is named');
     assert.match(sandbox.previewMarkup({entries:row,nameLabels:true,noMotion:true}),/class="lp-name" style="width:92px"/,'Reduce motion: the icon keeps its size');
 
+    // Designs: the Launcher tab lists the standard design and the three vanilla ones; a button sends the design's id.
+    const designs=sandbox.designsMarkup(Object.assign({},sandbox.dockData,{installed:true,theme:'standard'}));
+    for (const name of ['Standard','Crème Brûlée','Vanilla Latte','Pearl &amp; Ribbon']) assert.ok(designs.includes(name),name+' is listed');
+    assert.match(designs,/data-dock-theme="standard" aria-pressed="true" disabled>In use/,'the design in use is marked');
+    assert.match(designs,/data-dock-theme="pearl-ribbon" aria-pressed="false">Use this design/);
+    await el('dock').onclick({target:{closest:()=>({dataset:{dockTheme:'vanilla-latte'}})}}); await tick();
+    assert.deepEqual(calls.filter(c=>c.body).pop().body,{action:'theme',theme:'vanilla-latte'});
+    assert.doesNotMatch(sandbox.previewMarkup({entries:row}),/lp-themed/,'the standard design: the preview is as before');
+    assert.match(sandbox.previewMarkup({entries:row,theme:'creme-brulee'}),/class="lp lp-themed lp-theme-creme-brulee/,'the preview takes the design');
+    assert.doesNotMatch(sandbox.previewMarkup({entries:row,theme:'nope" onload="x'}),/nope/,'an unknown design never reaches the markup');
+
     // The Custom launcher tab: the user's own app on the Home key.
     const reload = async () => { await el('dock').onclick({target: {closest: () => ({dataset: {dockReload: ''}})}}); await tick(); await tick(); };
     dock = Object.assign({}, dock, {installed: true, enabled: false, error: null, mode: 'off', customApp: null, running: false});

@@ -190,15 +190,15 @@ namespace Launcher.Ui
 
         private void Apply(double a)
         {
-            Tint(_rim, 0xFFFFFF, Design.ShellBorderAlpha * a);
-            Tint(_body, Design.ShellColor, Design.VolumeAlpha * a);
-            Tint(_track, 0xFFFFFF, 0.16 * a);
-            if (_fillLength > 0) { Tint(_fill, Design.LightColor, a); Efl.evas_object_show(_fill); }
+            Tint(_rim, Theme.Border, Theme.BorderAlpha * a);
+            Tint(_body, Theme.Shell, Design.VolumeAlpha * a);
+            Tint(_track, Theme.Ink, 0.16 * a);
+            if (_fillLength > 0) { Tint(_fill, Theme.Light, a); Efl.evas_object_show(_fill); }
             else Efl.evas_object_hide(_fill);
-            Tint(_num, 0xFFFFFF, (_muted ? 0.55 : 0.95) * a);
+            Tint(_num, Theme.Ink, (_muted ? 0.55 : 0.95) * a);
             for (int i = 0; i < _icons.Length; i++)
             {
-                if (i == _iconLevel) { Tint(_icons[i], 0xFFFFFF, 0.95 * a); Efl.evas_object_show(_icons[i]); }
+                if (i == _iconLevel) { Tint(_icons[i], Theme.Ink, 0.95 * a); Efl.evas_object_show(_icons[i]); }
                 else Efl.evas_object_hide(_icons[i]);
             }
         }

@@ -218,8 +218,8 @@ namespace Launcher.Ui
 
         protected static void TintText(IntPtr t, int a)
         {
-            Tint(t, a);
-            Efl.evas_object_text_shadow_color_set(t, 0, 0, 0, 150 * a / 255);
+            TintRgb(t, a, Theme.Ink);
+            Efl.evas_object_text_shadow_color_set(t, 0, 0, 0, Theme.LightSheet ? 0 : 150 * a / 255);   // no dark halo on a light sheet
         }
 
         /// <summary>
@@ -304,20 +304,20 @@ namespace Launcher.Ui
             if (retint)
             {
                 _chromeKey = key;
-                TintRgb(_rim, (int)Math.Round(a * Design.ShellBorderAlpha), Design.ShellBorderColor);
-                TintRgb(_bg, (int)Math.Round(a * Design.VolumeAlpha), Design.ShellColor);
+                TintRgb(_rim, (int)Math.Round(a * Theme.BorderAlpha), Theme.Border);
+                TintRgb(_bg, (int)Math.Round(a * Design.VolumeAlpha), Theme.Shell);
                 TintText(_title, a);
                 TintText(_sub, a * 6 / 10);
                 // The hint is the focused card's: on the others it steps back.
                 int fk = focused ? a * 85 / 100 : a * 40 / 100, fw = focused ? a * 55 / 100 : a * 30 / 100;
-                for (int i = 0; i < _foot.Count; i++) { if (_footKey[i]) Tint(_foot[i], fk); else TintText(_foot[i], fw); }
+                for (int i = 0; i < _foot.Count; i++) { if (_footKey[i]) TintRgb(_foot[i], fk, Theme.Ink); else TintText(_foot[i], fw); }
                 TintText(_empty, n == 0 ? a * 6 / 10 : 0);
             }
 
             // Selection: one ice capsule on the selected row of the focused card (it slides between rows with the selection).
             if (!_plateAt.Same(slide, n, rows, _version, c.SelPos, c.Scroll)) Place(_plate, _layout.Plate(c.SelPos, c.Scroll, n, slide));
             int pa = n > 0 && focused && capsule ? (int)Math.Round(a * Design.FocusFillAlpha) : 0;
-            if (pa != _plateAlpha) { _plateAlpha = pa; TintRgb(_plate, pa, Design.RingColor); }
+            if (pa != _plateAlpha) { _plateAlpha = pa; TintRgb(_plate, pa, Theme.Ring); }
 
             // Scroll bar, only while the list is longer than the card. Placed again only when the card slides, its rows change or it scrolls.
             bool bar = _layout.Scrolls(n);
@@ -330,8 +330,8 @@ namespace Launcher.Ui
             if (bk != _barKey)
             {
                 _barKey = bk;
-                TintRgb(_track, bar ? (int)Math.Round(a * Design.ScrollTrackAlpha) : 0, Design.ShellBorderColor);
-                TintRgb(_thumb, bar ? (int)Math.Round(a * (focused ? Design.ScrollThumbAlpha : Design.ScrollThumbAlpha / 2)) : 0, Design.RingColor);
+                TintRgb(_track, bar ? (int)Math.Round(a * Design.ScrollTrackAlpha) : 0, Theme.Ink);
+                TintRgb(_thumb, bar ? (int)Math.Round(a * (focused ? Design.ScrollThumbAlpha : Design.ScrollThumbAlpha / 2)) : 0, Theme.Ring);
             }
             return a;
         }

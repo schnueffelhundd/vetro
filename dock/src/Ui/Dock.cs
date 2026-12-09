@@ -88,7 +88,7 @@ namespace Launcher.Ui
             _iconBox = new Box[items.Length];
             _iconAlpha = new int[items.Length];
             _glowRgb = new int[items.Length];
-            for (int i = 0; i < items.Length; i++) { _iconBox[i].W = -1; _iconAlpha[i] = -1; _glowRgb[i] = Design.GlowColor; }
+            for (int i = 0; i < items.Length; i++) { _iconBox[i].W = -1; _iconAlpha[i] = -1; _glowRgb[i] = Theme.Glow; }
             _rimBox.W = _pillBox.W = _hlBox.W = _hlBox2.W = _ringBox.W = _ringBox2.W = -1;
         }
 
@@ -585,7 +585,7 @@ namespace Launcher.Ui
 
         private int GlowRgb(int i)
         {
-            return i < 0 || _layout.IsPinned(i) || !DockLayout.GlowFromIcon ? Design.GlowColor : _glowRgb[i];
+            return i < 0 || _layout.IsPinned(i) || !DockLayout.GlowFromIcon ? Theme.Glow : _glowRgb[i];
         }
 
         internal static uint[] ReadPixels(IntPtr data, int stride, int w, int h)
@@ -650,8 +650,8 @@ namespace Launcher.Ui
             if (presence != _chromeAlpha)
             {
                 _chromeAlpha = presence;
-                TintRgb(_rim, (int)Math.Round(presence * Design.ShellBorderAlpha), Design.ShellBorderColor);
-                TintRgb(_pill, (int)Math.Round(presence * Design.VolumeAlpha), Design.ShellColor);
+                TintRgb(_rim, (int)Math.Round(presence * Theme.BorderAlpha), Theme.Border);
+                TintRgb(_pill, (int)Math.Round(presence * Design.VolumeAlpha), Theme.Shell);
             }
 
             if (!_clipSet)
@@ -682,8 +682,8 @@ namespace Launcher.Ui
             Place(_ring, ref _ringBox, _layout.RingBox(g1, fp, scroll, c.ItemSlide(g1)));
             Place(_ring2, ref _ringBox2, _layout.RingBox(g2, fp, scroll, c.ItemSlide(g2)));
             int ra1 = pin1 ? 0 : ga1, ra2 = pin2 ? 0 : ga2;
-            if (ra1 != _ringAlpha) { _ringAlpha = ra1; TintRgb(_ring, ra1, Design.RingColor); }
-            if (ra2 != _ringAlpha2) { _ringAlpha2 = ra2; TintRgb(_ring2, ra2, Design.RingColor); }
+            if (ra1 != _ringAlpha) { _ringAlpha = ra1; TintRgb(_ring, ra1, Theme.Ring); }
+            if (ra2 != _ringAlpha2) { _ringAlpha2 = ra2; TintRgb(_ring2, ra2, Theme.Ring); }
 
             for (int i = 0; i < _icon.Length; i++)
             {
@@ -698,7 +698,8 @@ namespace Launcher.Ui
                 if (a != _iconAlpha[i])
                 {
                     _iconAlpha[i] = a;
-                    Tint(_icon[i], a);
+                    // A pinned pill is a white outline: on a light sheet it takes the design's ink, or it would vanish.
+                    if (Theme.LightSheet && _layout.IsPinned(i)) TintRgb(_icon[i], a, Theme.Ink); else Tint(_icon[i], a);
                     if (_initials[i] != IntPtr.Zero) Efl.evas_object_color_set(_initials[i], a, a, a, a);
                 }
                 // The letters follow their tile: moved only when the tile moved (Swap forgets the tile's box, so a swapped tile moves them too).
@@ -720,8 +721,8 @@ namespace Launcher.Ui
                     if (ba != _badgeAlpha[i])
                     {
                         _badgeAlpha[i] = ba;
-                        TintRgb(_badgeBg[i], ba, Design.ShellColor);
-                        Tint(_badge[i], ba);
+                        TintRgb(_badgeBg[i], ba, Theme.Shell);
+                        TintRgb(_badge[i], ba, Theme.Ink);
                     }
                 }
             }
@@ -730,7 +731,7 @@ namespace Launcher.Ui
             {
                 Place(_divider, ref _dividerBox, _layout.DividerBox(scroll, slide));
                 int da = (int)Math.Round(presence * Design.DividerAlpha);     // a hairline: felt more than seen
-                if (da != _dividerAlpha) { _dividerAlpha = da; Tint(_divider, da); }
+                if (da != _dividerAlpha) { _dividerAlpha = da; TintRgb(_divider, da, Theme.Ink); }
             }
 
             if (DockLayout.NameLabels) ApplyLabels(c, slide, presence, scroll);

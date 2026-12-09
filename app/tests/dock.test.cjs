@@ -111,6 +111,22 @@ function fixture(options) {
     assert.equal(f.dock.readState().nameLabels, false, 'failed restart restores the choice');
     f.tv.neverStarts = false;
 
+    // Designs: persisted, a start argument of the running dock (none for the standard design), rolled back when the restart fails.
+    assert.equal(f.dock.readState().theme, 'standard', 'the standard design by default');
+    assert.ok(!f.tv.started.includes(' --theme'), 'the standard design adds nothing to the start');
+    let themed = await f.dock.setTheme('vanilla-latte');
+    assert.equal(themed.theme, 'vanilla-latte');
+    assert.deepEqual(themed.themes, ['standard', 'creme-brulee', 'vanilla-latte', 'pearl-ribbon', 'teak-mustard', 'atomic-teal', 'avocado-lounge'], 'the status lists the designs');
+    assert.ok(f.tv.started.includes(' --theme vanilla-latte'), 'the dock is started with the design');
+    assert.equal((await f.dock.setTheme('standard')).theme, 'standard');
+    assert.ok(!f.tv.started.includes(' --theme'), 'and without it for the standard design');
+    await assert.rejects(f.dock.setTheme('neon'), /Invalid value/);
+    await assert.rejects(f.dock.setTheme('pearl-ribbon --hidden'), /Invalid value/, 'only a known id reaches the command line');
+    f.tv.neverStarts = true;
+    await assert.rejects(f.dock.setTheme('creme-brulee'), /did not start/);
+    assert.equal(f.dock.readState().theme, 'standard', 'failed restart restores the design');
+    f.tv.neverStarts = false;
+
     // Autorun Smart Hub: switched off with the launcher, put back with it, only if the launcher changed it.
     f = fixture({autorun: 1});
     s = await f.dock.enable();

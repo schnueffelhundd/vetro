@@ -113,7 +113,7 @@ namespace Launcher.Ui
                 int key = ra * 4 + (focus ? 1 : 0) + (tick ? 2 : 0);
                 if (key == r.Key) continue;
                 r.Key = key;
-                int ink = focus ? Design.ShellColor : 0xFFFFFF;
+                int ink = focus ? Theme.FocusInk : Theme.Ink;
                 TintRgb(r.Icon, ra, ink);
                 // On the ice capsule the text is slate with no shadow (it would smudge dark ink on a light ground).
                 if (focus) InkText(r.Text, ra, ink); else TintText(r.Text, ra);
