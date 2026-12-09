@@ -38,7 +38,8 @@ namespace Launcher.Core
     /// <summary>
     /// The launcher's designs (<c>--theme ID</c>, chosen in the dashboard's Launcher › Designs). "standard" is the Fumé look of
     /// <see cref="Design"/>, unchanged; the three vanilla designs are cream sheets with warm brown ink and a dark caramel focus;
-    /// the three midcentury modern designs pair teak, mustard, teal and avocado.
+    /// the three midcentury modern designs pair teak, mustard, teal and avocado; the three dark ones keep the screen dim, with
+    /// off-white text instead of pure white.
     /// Every pair is chosen for contrast: ink on the sheet, the focus ink on the ring and the ring on the sheet are all at least 4.5:1.
     /// An unknown or missing id keeps the standard design.
     /// </summary>
@@ -72,7 +73,20 @@ namespace Launcher.Core
         public static readonly Palette AvocadoLounge = new Palette("avocado-lounge",
             0x4F5B32, 0xF5B77A, 0xF5B77A, 0xF5D3A8, 0xF5B77A, 0.30f, 0xF4E9D4, 0x2A2A18, false);
 
-        public static readonly Palette[] All = { Standard, CremeBrulee, VanillaLatte, PearlRibbon, TeakMustard, AtomicTeal, AvocadoLounge };
+        /// <summary>Midnight Plum (dark, easy on the eyes): an aubergine sheet, a dusty-rose focus, soft lilac-white text.</summary>
+        public static readonly Palette MidnightPlum = new Palette("midnight-plum",
+            0x231A26, 0xD49AA8, 0xD49AA8, 0xB9A3D0, 0xD49AA8, 0.25f, 0xE8DDE6, 0x231A26, false);
+
+        /// <summary>Forest Velvet (dark, easy on the eyes): a deep forest sheet, a muted gold focus, soft sage-white text.</summary>
+        public static readonly Palette ForestVelvet = new Palette("forest-velvet",
+            0x16211C, 0xC8B27A, 0xC8B27A, 0xA9C4B0, 0xC8B27A, 0.25f, 0xDDE6DF, 0x16211C, false);
+
+        /// <summary>Ember Night (dark, easy on the eyes): a warm charcoal sheet, a soft amber focus, warm off-white text.</summary>
+        public static readonly Palette EmberNight = new Palette("ember-night",
+            0x1E1A17, 0xE0A45E, 0xE0A45E, 0xE8C9A0, 0xE0A45E, 0.25f, 0xEDE3D7, 0x1E1A17, false);
+
+        public static readonly Palette[] All = { Standard, CremeBrulee, VanillaLatte, PearlRibbon, TeakMustard, AtomicTeal, AvocadoLounge,
+            MidnightPlum, ForestVelvet, EmberNight };
 
         public static Palette Current = Standard;
 

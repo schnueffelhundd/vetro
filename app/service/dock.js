@@ -171,7 +171,7 @@ Dock.prototype.installed = function () {
     catch (e) { return false; }
 };
 
-var THEMES = ['standard', 'creme-brulee', 'vanilla-latte', 'pearl-ribbon', 'teak-mustard', 'atomic-teal', 'avocado-lounge'];   // the launcher's designs (the dock's --theme); standard: the Fumé look
+var THEMES = ['standard', 'creme-brulee', 'vanilla-latte', 'pearl-ribbon', 'teak-mustard', 'atomic-teal', 'avocado-lounge', 'midnight-plum', 'forest-velvet', 'ember-night'];   // the launcher's designs (the dock's --theme); standard: the Fumé look
 var VOLUME_EDGES = ['left', 'right', 'top', 'bottom', 'hidden'];   // where the volume bar sits (the dock's --volume-edge); hidden: the level changes, no bar
 // The Control center's cards (Down on the apps row), in the order they stand on screen; at most three (the dock's --cards).
 var CARDS = ['tasks', 'audio', 'picture', 'sleep'], MAX_CARDS = 3;

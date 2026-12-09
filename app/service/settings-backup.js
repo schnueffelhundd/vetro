@@ -15,7 +15,7 @@ var WIN_IDS = ['firmware', 'quickboot', 'multiscreen', 'ambient', 'telemetry', '
 var DOCK_SWITCHES = ['fixTizenTube', 'closeIdleHome', 'volumePill', 'numberPad', 'noMotion', 'nameLabels', 'showHomeSources', 'useSourceImages', 'connectedSourcesOnly', 'hideTvSource'];
 var DOCK_ROOT = {showHomeSources: true, useSourceImages: true, connectedSourcesOnly: true, hideTvSource: true};     // these read the TV's sources even with the launcher off
 var EDGES = ['left', 'right', 'top', 'bottom', 'hidden'], STORES = ['tvstore', 'samsung'];
-var THEMES = ['standard', 'creme-brulee', 'vanilla-latte', 'pearl-ribbon', 'teak-mustard', 'atomic-teal', 'avocado-lounge'];   // the launcher's designs (dock.js THEMES)
+var THEMES = ['standard', 'creme-brulee', 'vanilla-latte', 'pearl-ribbon', 'teak-mustard', 'atomic-teal', 'avocado-lounge', 'midnight-plum', 'forest-velvet', 'ember-night'];   // the launcher's designs (dock.js THEMES)
 var ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/, CARD_RE = /^(?:tasks|audio|picture|sleep|shard:[A-Za-z0-9._-]{1,64})$/;
 var SECTIONS = ['launcher', 'tuner', 'remapper', 'essentials', 'performance', 'keepRemoved', 'quickSettings', 'dns', 'mqtt', 'shards'];
 var LABELS = {launcher: 'Launcher', tuner: 'Vetro TV Tuner', remapper: 'Remapper', essentials: 'Essential settings', performance: 'Extra performance mode',

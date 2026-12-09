@@ -58,7 +58,7 @@ make room the dock window has a second hint band at the bottom, so the bar sits 
 
 ## The look
 
-**Designs.** `--theme ID` (`standard`, `creme-brulee`, `vanilla-latte`, `pearl-ribbon`, `teak-mustard`, `atomic-teal`, `avocado-lounge`; chosen in the dashboard's Launcher ›
+**Designs.** `--theme ID` (`standard`, `creme-brulee`, `vanilla-latte`, `pearl-ribbon`, `teak-mustard`, `atomic-teal`, `avocado-lounge`, `midnight-plum`, `forest-velvet`, `ember-night`; chosen in the dashboard's Launcher ›
 Designs) swaps the colours of the panels at run time: `src/Core/Theme.cs` holds one `Palette` per design (sheet, rim, focus ring
 and capsule, indicator light, glow, the ink on the sheet and the ink on the capsule). Every panel picture is a white mask tinted
 when it is drawn, so no image is generated per design; geometry and motion stay those below. The standard palette is read

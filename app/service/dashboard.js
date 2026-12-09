@@ -407,6 +407,9 @@ button:active:not(:disabled){transform:translateY(1px)}
 .lp-theme-teak-mustard{--lp-sheet:rgba(59,42,31,.9);--lp-rim:rgba(227,169,43,.30);--lp-ring:#e3a92b;--lp-ink:#f4e9d4}
 .lp-theme-atomic-teal{--lp-sheet:rgba(241,230,208,.9);--lp-rim:rgba(30,103,99,.30);--lp-ring:#1e6763;--lp-ink:#26231f}
 .lp-theme-avocado-lounge{--lp-sheet:rgba(79,91,50,.9);--lp-rim:rgba(245,183,122,.30);--lp-ring:#f5b77a;--lp-ink:#f4e9d4}
+.lp-theme-midnight-plum{--lp-sheet:rgba(35,26,38,.92);--lp-rim:rgba(212,154,168,.25);--lp-ring:#d49aa8;--lp-ink:#e8dde6}
+.lp-theme-forest-velvet{--lp-sheet:rgba(22,33,28,.92);--lp-rim:rgba(200,178,122,.25);--lp-ring:#c8b27a;--lp-ink:#dde6df}
+.lp-theme-ember-night{--lp-sheet:rgba(30,26,23,.92);--lp-rim:rgba(224,164,94,.25);--lp-ring:#e0a45e;--lp-ink:#ede3d7}
 .lp-themed .lp-pill{background:var(--lp-sheet);border-color:var(--lp-rim)}.lp-themed .lp-sel{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 2px var(--lp-ring),0 0 26px 6px var(--glow,rgba(243,230,207,.44))}.lp-themed .lp-divider{background:var(--lp-ink);opacity:.3}.lp-themed .lp-oval img{filter:brightness(.3) sepia(.7)}.lp-themed .lp-oval.lp-missing{color:var(--lp-ink);background:rgba(0,0,0,.05);box-shadow:inset 0 0 0 1px var(--lp-rim)}.lp-themed .lp-name{color:var(--lp-ink);text-shadow:none}.lp-themed.lp-dark .lp-oval img{filter:none}
 .design-swatches{display:flex;gap:6px;margin-top:var(--s2,8px)}.design-swatches i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(127,127,127,.45)}
 .lp-reduced .lp-sel{transform:none}.lp-rise .lp-pill,.lp-rise .lp-hint{animation:lpRise 1.1s cubic-bezier(.2,0,0,1) .3s both}@keyframes lpRise{from{transform:translate(-50%,320px);opacity:0}to{transform:translate(-50%,0);opacity:1}}@media (prefers-reduced-motion:reduce){.lp-rise .lp-pill,.lp-rise .lp-hint{animation:none}}.tshow-slide .lp{max-width:none}.lp-tasks .lp-pill{bottom:86px}.lp-tasks .lp-hint{bottom:240px}.lp-tasks .lp-hint.lp-hint-below{bottom:40px}.dock-left .tuner-shots{margin-top:var(--s4)}.lp-sel{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 2px #e4f2ff,0 0 26px 6px var(--glow,rgba(226,237,255,.44))}
@@ -1677,7 +1680,10 @@ var DOCK_THEMES=[
  {id:'pearl-ribbon',name:'Pearl & Ribbon',text:'A pearl-white bar with cocoa text and a bronze ribbon focus.',sw:['#fbf8f3','#8f6b4a','#43362b']},
  {id:'teak-mustard',name:'Teak & Mustard',text:'Midcentury modern: a walnut bar with cream text and a mustard focus.',sw:['#3b2a1f','#e3a92b','#f4e9d4'],dark:true},
  {id:'atomic-teal',name:'Atomic Teal',text:'Midcentury modern: a cream bar with charcoal text and a deep teal focus.',sw:['#f1e6d0','#1e6763','#d9622b']},
- {id:'avocado-lounge',name:'Avocado Lounge',text:'Midcentury modern: an avocado bar with cream text and an apricot focus.',sw:['#4f5b32','#f5b77a','#f4e9d4'],dark:true}
+ {id:'avocado-lounge',name:'Avocado Lounge',text:'Midcentury modern: an avocado bar with cream text and an apricot focus.',sw:['#4f5b32','#f5b77a','#f4e9d4'],dark:true},
+ {id:'midnight-plum',name:'Midnight Plum',text:'Dark and easy on the eyes: an aubergine bar with soft text and a dusty-rose focus.',sw:['#231a26','#d49aa8','#e8dde6'],dark:true},
+ {id:'forest-velvet',name:'Forest Velvet',text:'Dark and easy on the eyes: a deep forest bar with soft text and a muted gold focus.',sw:['#16211c','#c8b27a','#dde6df'],dark:true},
+ {id:'ember-night',name:'Ember Night',text:'Dark and easy on the eyes: a warm charcoal bar with soft text and an amber focus.',sw:['#1e1a17','#e0a45e','#ede3d7'],dark:true}
 ];
 function themeOf(d){var t=d&&d.theme;return DOCK_THEMES.some(function(x){return x.id===t})?t:'standard'}
 function themeName(id){var t=DOCK_THEMES.filter(function(x){return x.id===id})[0];return t?t.name:id}

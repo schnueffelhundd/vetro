@@ -116,7 +116,7 @@ function fixture(options) {
     assert.ok(!f.tv.started.includes(' --theme'), 'the standard design adds nothing to the start');
     let themed = await f.dock.setTheme('vanilla-latte');
     assert.equal(themed.theme, 'vanilla-latte');
-    assert.deepEqual(themed.themes, ['standard', 'creme-brulee', 'vanilla-latte', 'pearl-ribbon', 'teak-mustard', 'atomic-teal', 'avocado-lounge'], 'the status lists the designs');
+    assert.deepEqual(themed.themes, ['standard', 'creme-brulee', 'vanilla-latte', 'pearl-ribbon', 'teak-mustard', 'atomic-teal', 'avocado-lounge', 'midnight-plum', 'forest-velvet', 'ember-night'], 'the status lists the designs');
     assert.ok(f.tv.started.includes(' --theme vanilla-latte'), 'the dock is started with the design');
     assert.equal((await f.dock.setTheme('standard')).theme, 'standard');
     assert.ok(!f.tv.started.includes(' --theme'), 'and without it for the standard design');
